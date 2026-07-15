@@ -1,0 +1,110 @@
+/* Base container settings */
+.dashboard-layout {
+  display: flex;
+  flex-direction: row; /* Desktop first layout default */
+  width: 100%;
+  min-height: calc(100vh - 70px);
+  background-color: #f8fafc;
+  box-sizing: border-box;
+}
+
+/* Hide mobile header on desktop by default */
+.mobile-header {
+  display: none;
+}
+
+/* Base Sidebar structure */
+.dashboard-sidebar {
+  width: 260px;
+  min-width: 260px;
+  background-color: #1e293b;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Main Content panel wrapper */
+.dashboard-main {
+  flex: 1;
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+/* Beautiful wrapper for nested child pages */
+.dashboard-content {
+  background: #ffffff;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  border: 1px solid #e2e8f0;
+  min-height: 70vh;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* ==========================================================================
+   Responsive Adaptations for Tablets and Mobiles (< 768px)
+   ========================================================================== */
+@media (max-width: 767.98px) {
+  .dashboard-layout {
+    flex-direction: column; /* Stack header and main layout vertically */
+  }
+
+  /* Show mobile navbar */
+  .mobile-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.5rem;
+    backgroundColor: #1e293b;
+    color: #ffffff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    z-index: 1001; /* Stay above content */
+  }
+
+  .mobile-logo-text {
+    font-size: 1.2rem;
+    font-weight: bold;
+  }
+
+  .mobile-toggle-btn {
+    background: transparent;
+    border: 1px solid #ffffff;
+    color: #ffffff;
+    padding: 0.5rem 0.75rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+  }
+
+  /* Convert the Sidebar to a collapsible overlay drawer */
+  .dashboard-sidebar {
+    position: fixed;
+    top: 60px; /* Offset below mobile header height */
+    left: -280px; /* Hidden off-screen by default */
+    width: 280px;
+    min-width: 280px;
+    height: calc(100vh - 60px);
+    z-index: 1000;
+    transition: left 0.3s ease-in-out;
+    box-shadow: none;
+  }
+
+  /* Sidebar slides in smoothly when class is active */
+  .dashboard-sidebar.sidebar-open {
+    left: 0;
+    box-shadow: 4px 0px 15px rgba(0, 0, 0, 0.15);
+  }
+
+  /* Reduce space-eating padding on mobile content */
+  .dashboard-main {
+    padding: 1rem;
+  }
+
+  .dashboard-content {
+    padding: 1.25rem;
+    border-radius: 8px;
+    min-height: calc(100vh - 150px);
+  }
+}
